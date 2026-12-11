@@ -91,7 +91,7 @@ python scripts/build_hub.py --dir examples --title "电子技术实验 3D 总导
 - **单个电路急单定制**：`10 元 / 个`
 - **整学期全套实验打包（不限实验个数 + 带目录总导航网页）**：`30 元 / 套`（宿舍拼单均摊几块钱）
 
-> 📌 定制联系：可在本仓库提交 [Issue](https://github.com/94xhn/course-to-3d-breadboard/issues) 备注本校仪器型号与实验清单，或通过 B 站（`mis-anthropic`）/ 抖音（`硅基冒烟`）主页联系确认。
+> 📌 **闲鱼担保下单直达**：👉 [点击前往闲鱼商单页（模电数电实验 2D 电路图转 3D 面包板接线模型）](https://www.goofish.com/item?id=1108472328983)（闲鱼搜用户 `正在无聊的克劳德用户` 亦可找到；也可在本仓库提 [Issue](https://github.com/94xhn/course-to-3d-breadboard/issues) 备注本校仪器型号与实验清单）。
 
 ---
 
