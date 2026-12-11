@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.omx/
+test_outputs/
+chk_*.png
+.DS_Store
+Thumbs.db
+.selftest_tmp/

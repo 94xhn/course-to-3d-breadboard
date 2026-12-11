@@ -1,0 +1,87 @@
+{
+  "title": "示例1：OP07 同相比例放大电路（3倍增益）3D 实板搭接",
+  "subtitle": "模电经典双电源实验示范：含 R1(10kΩ)/R2(20kΩ)/Rp(6.8kΩ) 与独立台式示波器挂钩桩接法",
+  "colMin": 13,
+  "colMax": 25,
+  "initZoom": 0.83,
+  "modes": [
+    {
+      "tabName": "OP07 同相比例放大（vO = 3vI）",
+      "dualSupply": true,
+      "pwrLabel": "±15V直流电源",
+      "vccTag": "+15V",
+      "veeTag": "-15V",
+      "noSigGen": false,
+      "sigGenName": "信号源 UTG7062B",
+      "noScope": false,
+      "scopeName": "台式示波器 SDS2352X-E",
+      "hudRight": "同相比例：vO = (1 + 20k/10k)vI = 3vI | R1接2脚与AGND，Rp接输入与3脚",
+      "items": [
+        {
+          "kind": "dip",
+          "id": "U1",
+          "c": 19,
+          "n": 4,
+          "name": "OP07",
+          "badges": [
+            {"c": 20, "up": true,  "dx": -0.45, "t": "7(+15V)", "fg": "#fecaca", "bg": "rgba(185,28,28,0.92)"},
+            {"c": 21, "up": true,  "dx":  0.48, "t": "6(输出)",  "fg": "#fef08a", "bg": "rgba(161,98,7,0.92)"},
+            {"c": 20, "up": false, "dx": -0.45, "t": "2(反相-)", "fg": "#fed7aa", "bg": "rgba(194,65,12,0.92)"},
+            {"c": 21, "up": false, "dx":  0.08, "dy": 0.25, "z": 1.08, "t": "3(同相+)", "fg": "#bbf7d0", "bg": "rgba(21,128,61,0.92)"},
+            {"c": 22, "up": false, "dx":  0.60, "t": "4(-15V)", "fg": "#99f6e4", "bg": "rgba(15,118,110,0.92)"}
+          ],
+          "s": 1
+        },
+        {"kind": "wire", "c1": 20, "r1": "J", "c2": 20, "r2": "vccTop", "arch": 1.3, "col": "#ef4444", "s": 1},
+        {"kind": "wire", "c1": 22, "r1": "A", "c2": 22, "r2": "veeBot", "arch": 1.3, "col": "#14b8a6", "s": 1},
+        {"kind": "res", "ref": "R1", "c1": 20, "r1": "B", "c2": 20, "r2": "agndBot", "value": "10k", "z": 1.65, "col": "#fde68a", "label": "R1 10kΩ(2脚接地)", "s": 2},
+        {"kind": "res", "ref": "R2", "c1": 20, "r1": "D", "c2": 21, "r2": "G", "value": "20k", "z": 2.95, "col": "#93c5fd", "label": "R2 20kΩ(2脚跨槽到6脚)", "s": 2},
+        {"kind": "res", "ref": "Rp", "c1": 15, "r1": "C", "c2": 21, "r2": "C", "value": "6.8k", "z": 1.95, "col": "#a7f3d0", "label": "Rp 6.8kΩ(输入进3脚)", "s": 3}
+      ],
+      "refNetlist": {
+        "rails": {"VCC": "vccTop", "GND": "agnd", "VEE": "veeBot"},
+        "components": {
+          "U1": {"2": "N_INV", "3": "N_NONINV", "4": "VEE", "6": "VOUT", "7": "VCC"},
+          "R1": ["N_INV", "GND"],
+          "R2": ["N_INV", "VOUT"],
+          "Rp": ["VIN", "N_NONINV"]
+        }
+      },
+      "inst": {
+        "sigC": 15,
+        "sigR": "A",
+        "sigLabel": "1kHz 1V正弦波→15列",
+        "ch1C": 15,
+        "ch1R": "E",
+        "ch1PostLabel": "1号输入桩(15列)",
+        "ch1Tag": "CH1(输入1V)",
+        "ch2C": 21,
+        "ch2R": "J",
+        "ch2PostLabel": "2号输出桩(6脚)",
+        "ch2Tag": "CH2(同相3V)",
+        "gndC1": 16,
+        "gndC2": 18
+      },
+      "steps": [
+        {"btn": "全部", "tip": "<strong>同相比例总览：</strong>增益 Av = 1 + 20k/10k = <strong>3 倍同相放大</strong>；注意 <strong>R1(10kΩ)</strong> 接 2 脚到地，<strong>Rp(6.8kΩ)</strong> 串在 15 列输入与 3 脚之间。"},
+        {"btn": "① 芯片与±15V", "tip": "<strong>第①步：</strong>OP07 缺口朝左跨插 19~22 列中央凹槽；20列上(7脚)接 <strong>+15V</strong>，22列下(4脚)接 <strong>-15V</strong>。"},
+        {"btn": "② R1与跨槽R2", "cam": {"yaw": 0.45, "pitch": 0.46}, "tip": "<strong>第②步：</strong><strong>R1(10kΩ)</strong> 插 20列下(2脚) 到下排 AGND 蓝轨；<strong>R2(20kΩ)</strong> 跨槽插 20列下(2脚) 与 21列上(6脚) 之间形成负反馈。"},
+        {"btn": "③ 平衡电阻Rp", "tip": "<strong>第③步：</strong><strong>Rp(6.8kΩ ≈ 10k//20k)</strong> 左脚插空白 15列下(信号输入列)，右脚插 21列下(3脚同相输入端)。"},
+        {"btn": "④ 仪器探头挂钩", "tip": "<strong>第④步：</strong>15列下、21列上与 AGND 蓝轨各竖插硬跳线挂钩桩；信号源红夹与 CH1 挂 15列，CH2 挂 21列上(6脚)，三个黑鳄鱼地夹全部夹 AGND 公共地桩！"}
+      ],
+      "formulas": [
+        {"name": "同相电压放大倍数", "expr": "Au = 1 + R2 / R1 = 1 + 20k / 10k = 3", "note": "电压串联负反馈，输入与输出同相，输入电阻极大"},
+        {"name": "3脚平衡电阻", "expr": "Rp = R1 // R2 = 6.67 kΩ（实板选 6.8 kΩ）", "note": "对称直流电阻，抵消输入偏置电流引起的零点漂移"},
+        {"name": "线性不失真范围", "expr": "|vo| ≤ ±13 V（±15 V 供电）", "note": "输出超过正负饱和电压将出现上下平顶削波"}
+      ],
+      "expectedNets": [
+        {"name": "正电源+15V", "points": ["rail:vccTop", "20-up"]},
+        {"name": "负电源-15V", "points": ["rail:veeBot", "22-low"]},
+        {"name": "反相输入2脚", "points": ["20-low"]},
+        {"name": "同相输入3脚", "points": ["21-low"]},
+        {"name": "运放输出6脚", "points": ["21-up"]},
+        {"name": "输入测试节点", "points": ["15-low"]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>course-to-3d-breadboard 示例 3D 总导航</title>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#090d16;color:#e2e8f0;font-family:"Microsoft YaHei",system-ui,sans-serif;display:flex;height:100vh;overflow:hidden;}
+  .side{width:310px;background:#0f172a;border-right:1px solid #334155;display:flex;flex-direction:column;padding:12px 10px;gap:6px;overflow-y:auto;}
+  .side h1{font-size:15px;margin:2px 4px 8px;color:#38bdf8;line-height:1.4;}
+  .nav-btn{text-align:left;background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:7px;padding:9px 10px;font-size:12.5px;cursor:pointer;line-height:1.4;}
+  .nav-btn:hover{border-color:#64748b;color:#fff;}
+  .nav-btn.active{background:#2563eb;color:#fff;border-color:#60a5fa;font-weight:600;}
+  .main{flex:1;display:flex;flex-direction:column;background:#090d16;}
+  iframe{flex:1;width:100%;border:0;background:#090d16;}
+</style>
+</head>
+<body>
+  <aside class="side">
+    <h1>course-to-3d-breadboard 示例 3D 总导航</h1>
+    <div id="nav"></div>
+  </aside>
+  <main class="main">
+    <iframe id="viewer" src="01_op07_noninverting.html"></iframe>
+  </main>
+<script>
+const ITEMS = [{"file": "01_op07_noninverting.html", "title": "示例1：OP07 同相比例放大电路（3倍增益）3D 实板搭接"}, {"file": "02_ne555_astable_led.html", "title": "示例2：NE555 多谐振荡器 LED 闪烁与手动复位电路 3D 实板搭接"}, {"file": "03_lm386_audio_amp.html", "title": "随机全网实验实测：LM386 迷你音频功率放大电路 3D 实板搭接（+9V单电源）"}];
+const nav = document.getElementById('nav');
+const viewer = document.getElementById('viewer');
+ITEMS.forEach((it, i) => {
+  const b = document.createElement('button');
+  b.className = 'nav-btn' + (i === 0 ? ' active' : '');
+  b.textContent = it.title;
+  b.onclick = () => {
+    document.querySelectorAll('.nav-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    viewer.src = it.file;
+  };
+  nav.appendChild(b);
+});
+</script>
+</body>
+</html>

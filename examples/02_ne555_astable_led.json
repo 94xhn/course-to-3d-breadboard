@@ -1,0 +1,85 @@
+{
+  "title": "示例2：NE555 多谐振荡器 LED 闪烁与手动复位电路 3D 实板搭接",
+  "subtitle": "数模混合实验示范（+5V 单电源）：约 1.38 Hz 方波闪灯，含 LED 限流电阻、按键复位及示波器测充放电波形",
+  "colMin": 12,
+  "colMax": 26,
+  "initZoom": 0.80,
+  "modes": [
+    {
+      "tabName": "NE555 无稳态振荡闪灯（+5V）",
+      "dualSupply": false,
+      "pwrLabel": "+5V直流电源",
+      "vccTag": "+5V",
+      "noSigGen": true,
+      "noScope": false,
+      "scopeName": "台式示波器 SDS2352X-E",
+      "hudRight": "NE555缺口朝左：下1地/2触发/3输出/4复位 · 上8正5V/7放电/6阈值/5控制 | f≈1.38Hz",
+      "items": [
+        {
+          "kind": "dip",
+          "id": "U1",
+          "c": 18,
+          "n": 4,
+          "name": "NE555",
+          "badges": [
+            {"c": 18, "up": true,  "dx": -0.45, "t": "8(+5V)",  "fg": "#fecaca", "bg": "rgba(185,28,28,0.92)"},
+            {"c": 19, "up": true,  "dx": -0.05, "t": "7(放电)", "fg": "#e9d5ff", "bg": "rgba(107,33,168,0.92)"},
+            {"c": 20, "up": true,  "dx":  0.32, "t": "6(阈值)", "fg": "#fed7aa", "bg": "rgba(194,65,12,0.92)"},
+            {"c": 21, "up": true,  "dx":  0.65, "t": "5(控制)", "fg": "#cbd5e1", "bg": "rgba(51,65,85,0.92)"},
+            {"c": 18, "up": false, "dx": -0.48, "t": "1(GND)",  "fg": "#bfdbfe", "bg": "rgba(30,64,175,0.92)"},
+            {"c": 19, "up": false, "dx": -0.05, "t": "2(触发)", "fg": "#fed7aa", "bg": "rgba(194,65,12,0.92)"},
+            {"c": 20, "up": false, "dx":  0.28, "t": "3(输出)", "fg": "#fef08a", "bg": "rgba(161,98,7,0.92)"},
+            {"c": 21, "up": false, "dx":  0.65, "t": "4(复位)", "fg": "#bbf7d0", "bg": "rgba(21,128,61,0.92)"}
+          ],
+          "s": 1
+        },
+        {"kind": "wire", "c1": 18, "r1": "J", "c2": 18, "r2": "vccTop", "arch": 1.2, "col": "#ef4444", "s": 1},
+        {"kind": "wire", "c1": 18, "r1": "A", "c2": 18, "r2": "agndBot", "arch": 1.2, "col": "#334155", "s": 1},
+        {"kind": "res",  "c1": 21, "r1": "B", "c2": 21, "r2": "vccTop", "value": "10k", "z": 2.45, "col": "#a7f3d0", "label": "R上拉 10kΩ(4脚拉高)", "s": 1},
+
+        {"kind": "wire", "c1": 19, "r1": "D", "c2": 20, "r2": "G", "arch": 2.1, "col": "#f97316", "s": 2},
+        {"kind": "res",  "c1": 19, "r1": "J", "c2": 19, "r2": "vccTop", "value": "10k", "z": 1.65, "col": "#fde68a", "label": "R1 10kΩ(7脚接+5V)", "s": 2},
+        {"kind": "res",  "c1": 19, "r1": "H", "c2": 20, "r2": "H", "value": "47k", "z": 2.25, "col": "#93c5fd", "label": "R2 47kΩ(7脚→6脚)", "s": 2},
+        {"kind": "ecap", "cPos": 20, "rPos": "I", "cNeg": 22, "rNeg": "agndTop", "z": 0.9, "r": 0.46, "h": 1.55, "label": "C1 10μF(定时电容)", "s": 2},
+        {"kind": "ccap", "c1": 21, "r1": "H", "c2": 21, "r2": "agndTop", "z": 1.75, "label": "C2 0.01μF(5脚退耦)", "s": 2},
+
+        {"kind": "res",  "c1": 20, "r1": "C", "c2": 24, "r2": "C", "value": "330", "z": 1.85, "col": "#fca5a5", "label": "R_LED 330Ω(限流必加!)", "s": 3},
+        {"kind": "led",  "cA": 24, "rA": "B", "cK": 24, "rK": "agndBot", "color": "#ef4444", "z": 1.15, "label": "LED1 闪烁灯", "s": 3},
+        {"kind": "button", "c1": 14, "r1": "F", "c2": 16, "r2": "E", "label": "KEY 暂停复位", "s": 3},
+        {"kind": "wire", "c1": 21, "r1": "C", "c2": 16, "r2": "C", "arch": 1.7, "col": "#22c55e", "s": 3},
+        {"kind": "wire", "c1": 14, "r1": "D", "c2": 14, "r2": "agndBot", "arch": 1.2, "col": "#475569", "s": 3}
+      ],
+      "inst": {
+        "ch1C": 20,
+        "ch1R": "A",
+        "ch1PostLabel": "CH1方波桩(3脚)",
+        "ch1Tag": "CH1(3脚方波)",
+        "ch2C": 19,
+        "ch2R": "B",
+        "ch2PostLabel": "CH2充放电桩(2/6脚)",
+        "ch2Tag": "CH2(电容充放电)",
+        "gndC1": 13,
+        "gndC2": 15
+      },
+      "steps": [
+        {"btn": "全部", "tip": "<strong>NE555 闪烁电路总览：</strong>通电即自振（无需外部信号源），频率 f ≈ 1.44 / [(10k+2×47k)×10μF] ≈ <strong>1.38 Hz</strong>；按住左侧红色按键可将 4 脚拉低暂停闪烁。"},
+        {"btn": "① 芯片供电与上拉", "tip": "<strong>第①步：</strong>NE555 缺口朝左跨插 18~21 列；18列上(8脚)接 <strong>+5V</strong>，18列下(1脚)接 <strong>AGND</strong>，21列下(4脚复位端)经 <strong>10kΩ 上拉电阻</strong>接 +5V。"},
+        {"btn": "② RC定时与2-6短接", "cam": {"yaw": 0.42, "pitch": 0.48}, "tip": "<strong>第②步（起振核心）：</strong>橙线把 19列下(2脚) 跨槽短接到 20列上(6脚)；7脚接 <strong>R1(10kΩ)</strong> 到 +5V，7与6脚间接 <strong>R2(47kΩ)</strong>；6脚插 <strong>10μF 电解电容</strong>正极（负极接上排 AGND）；5脚插 0.01μF 瓷片电容到地。"},
+        {"btn": "③ 限流LED与复位键", "tip": "<strong>第③步：</strong>3脚(20列下)先串 <strong>330Ω 限流电阻</strong>到 24列下，再插 <strong>红色 LED</strong>（长脚正极插 24列下，短脚负极插下排 AGND）；左侧跨槽插复位按键连 4 脚与地。"},
+        {"btn": "④ 示波器看双波形", "tip": "<strong>第④步：</strong>CH1 挂 20列下看 <strong>3 脚 0~5V 方波</strong>，CH2 挂 19列下看 <strong>2/6 脚在 1/3 Vcc ~ 2/3 Vcc 之间的锯齿状充放电曲线</strong>，黑地夹全夹下排 AGND 桩。"}
+      ],
+      "formulas": [
+        {"name": "多谐振荡频率", "expr": "f = 1.44 / [(R1 + 2·R2) · C] ≈ 1.38 Hz", "note": "R1=10kΩ、R2=47kΩ、C=10μF，改大 R2 或 C 闪烁变慢"},
+        {"name": "输出方波占空比", "expr": "D = (R1 + R2) / (R1 + 2·R2) ≈ 54.8%", "note": "充电经 R1+R2、放电仅经 R2，标准电路占空比恒大于 50%"},
+        {"name": "LED 限流电流", "expr": "I_LED ≈ (Vcc - 2.0 V) / 330 Ω ≈ 9 mA", "note": "必须串联限流电阻，严禁 LED 直接跨接输出脚与地"}
+      ],
+      "expectedNets": [
+        {"name": "电源+5V", "points": ["rail:vccTop", "18-up"]},
+        {"name": "公共地GND", "points": ["rail:agnd", "18-low", "14-low"]},
+        {"name": "触发与阈值短接节点(2-6脚)", "points": ["19-low", "20-up"]},
+        {"name": "复位网络(4脚与按键右端)", "points": ["21-low", "16-low"]},
+        {"name": "方波输出3脚", "points": ["20-low"]}
+      ]
+    }
+  ]
+}
